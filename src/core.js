@@ -3,8 +3,9 @@
 
 import fs from "fs";
 import path from "path";
-// the window's timers in Obsidian (pop-out windows); Node's global ones when the validation scripts load this file
-const timerHost = typeof window !== "undefined" && typeof window.setTimeout === "function" ? window : globalThis;
+import * as nodeTimers from "timers";
+// the window's timers in Obsidian (pop-out windows); Node's own when the validation scripts load this file
+const timerHost = typeof window !== "undefined" && typeof window.setTimeout === "function" ? window : nodeTimers;
 import * as X from '../shared/cdx/cdx-reader.js';
 import { cdxmlToCdx } from '../shared/cdx/cdxml-to-cdx.js';
 import { chemDrawStem, reactionPrefix, newestOfDuplicates } from '../shared/cdx/note-match.js';

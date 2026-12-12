@@ -16,7 +16,7 @@ Atom labels that ChemDraw itself did not interpret are read in this order: BChem
 
 Chemical abbreviations come from **BChemLookup**, the community-curated abbreviation table of the Beilstein-Institut (CC0), bundled with the plugin: atom labels that ChemDraw itself could not interpret (e.g. `OTr`, `NPhth`, `B(pin)`) are expanded to their structure, and reagents written as text above or below the arrow (`THF`, `K2CO3 (2 equiv)`) are recognised by name — see *Credits*.
 
-![Searching with a Reactio Draw drawing: (1) the Reaction Structure Search button in the left ribbon or (2) the search button of the Reactio Draw view opens the Search reaction journal window (structure or reaction, reactant or product, exact or substructure, stereo mode)](docs/search.png)
+![Starting a search: (1) the ribbon button opens Reactio Draw for drawing the query, (2) the search button of the Reactio Draw view opens the Search reaction journal window (structure or reaction, role, exact or substructure, stereo mode)](docs/search.png)
 
 ![Reaction Search Results for a reaction substructure query drawn in Reactio Draw: two matching reactions with the matched atoms highlighted, their notes and .cdxml files, and the Add tag box](docs/search-results.png)
 

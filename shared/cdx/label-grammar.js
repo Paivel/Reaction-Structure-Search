@@ -309,4 +309,4 @@ function parseLabel(label, groupOf, outer) {
   return group;
 }
 
-module.exports = { parseLabel, SUPPLEMENT, SUPPLEMENT_GROUPS, CARBON_ONLY, smilesGroup, moleculeGroup };
+export { parseLabel, SUPPLEMENT, SUPPLEMENT_GROUPS, CARBON_ONLY, smilesGroup, moleculeGroup };

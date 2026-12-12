@@ -1,7 +1,7 @@
 {
   "id": "reaction-structure-search",
   "name": "Reaction Structure Search",
-  "version": "1.9.15",
+  "version": "1.9.16",
   "minAppVersion": "1.5.0",
   "description": "Search .cdx and .cdxml reaction files (Reactio Draw, ChemDraw) by structure or reaction drawn in Reactio Draw, export reactions as Open Reaction Database (ORD) datasets, and prepare PubChem deposition files for the products of a paper.",
   "author": "Pavel Sakharov",

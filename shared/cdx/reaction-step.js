@@ -2,7 +2,7 @@
 // Reaction steps of a ChemDraw document: which objects are products and which are the other
 // components (everything left of, above or below the arrow). Works on the tree from cdx-reader.
 
-const X = require('./cdx-reader.js');
+import * as X from './cdx-reader.js';
 
 const OBJ = { Group: 0x8002, Fragment: 0x8003, Node: 0x8004, Text: 0x8006, ReactionStep: 0x800e };
 const STEP = { reactants: 0xc01, products: 0xc02, plusses: 0xc03, arrows: 0xc04, above: 0xc05, below: 0xc06 };
@@ -87,4 +87,4 @@ function stepComponents(input, step) {
   };
 }
 
-module.exports = { OBJ, STEP, idList, objectIndex, reactionSteps, singleProductId, stepComponents, centreX };
+export { OBJ, STEP, idList, objectIndex, reactionSteps, singleProductId, stepComponents, centreX };

@@ -1,15 +1,15 @@
 'use strict';
 // Reaction index and structure search (RDKit.js). ChemDraw files are read with the shared library.
 
-const fs = require("fs");
-const path = require("path");
-// the window's timers in Obsidian (pop-out windows); Node's own when the validation scripts load this file
-const timerHost = typeof window !== "undefined" && typeof window.setTimeout === "function" ? window : require("timers");
-const X = require('../shared/cdx/cdx-reader.js');
-const { cdxmlToCdx } = require('../shared/cdx/cdxml-to-cdx.js');
-const { chemDrawStem, reactionPrefix, newestOfDuplicates } = require('../shared/cdx/note-match.js');
-const { resolveLabel, parseAgentText, hasAdductDot, standaloneLabel, LOOKUP_SOURCE } = require('../shared/cdx/abbreviations.js');
-const { readRdFile, textCompounds } = require('../shared/cdx/reactio-record.js');
+import fs from "fs";
+import path from "path";
+// the window's timers in Obsidian (pop-out windows); Node's global ones when the validation scripts load this file
+const timerHost = typeof window !== "undefined" && typeof window.setTimeout === "function" ? window : globalThis;
+import * as X from '../shared/cdx/cdx-reader.js';
+import { cdxmlToCdx } from '../shared/cdx/cdxml-to-cdx.js';
+import { chemDrawStem, reactionPrefix, newestOfDuplicates } from '../shared/cdx/note-match.js';
+import { resolveLabel, parseAgentText, hasAdductDot, standaloneLabel, LOOKUP_SOURCE } from '../shared/cdx/abbreviations.js';
+import { readRdFile, textCompounds } from '../shared/cdx/reactio-record.js';
 // 2: canonical SMILES without explicit H and stereo; 3: .cdxml files; 4: text reagents (name + SMILES, no graph);
 // 5: isomericSmiles (stereochemistry from wedges and drawn double-bond geometry) next to canonicalSmiles
 const INDEX_FORMAT_VERSION = 9; // 9: pattern fingerprints (patternFp) for the substructure screen; 6, 7: H count of charged atoms from the file; 8: free texts in the reactant/product row, supplement reagent names
@@ -1529,7 +1529,7 @@ async function searchReactions(index, chemistry, query, mode = "substructure", o
   return hits;
 }
 
-module.exports = {
+export {
   CdxParseError,
   INDEX_FORMAT_VERSION,
   RDKitChemistry,

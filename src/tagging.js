@@ -22,4 +22,4 @@ function addTag(frontmatter, tag) {
   return !has;
 }
 
-module.exports = { normalizeTag, addTag };
+export { normalizeTag, addTag };

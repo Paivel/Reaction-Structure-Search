@@ -87,4 +87,4 @@ function assignRoles(components, { overrides = [], solventCanonical = new Map(),
   return { components, limitingFound: limiting.length === 1, workupIgnored };
 }
 
-module.exports = { SOLVENTS, TRANSITION_METALS, LEAVING_ATOMS, MIN_SKELETON_ATOMS, CATALYST_MAX_EQUIV, parseRoleOverrides, assignRoles };
+export { SOLVENTS, TRANSITION_METALS, LEAVING_ATOMS, MIN_SKELETON_ATOMS, CATALYST_MAX_EQUIV, parseRoleOverrides, assignRoles };

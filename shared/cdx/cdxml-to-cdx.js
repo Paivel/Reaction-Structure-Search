@@ -4,7 +4,7 @@
 // be used unchanged. Only the objects and properties needed for drawing and
 // structure search are converted; everything else is skipped.
 
-const { Buffer } = require('buffer');
+import { Buffer } from 'buffer';
 
 const OBJECTS = {
   CDXML: 0x8000, page: 0x8001, group: 0x8002, fragment: 0x8003, n: 0x8004, b: 0x8005, t: 0x8006,
@@ -346,4 +346,4 @@ function cdxmlToCdx(input) {
 
 const isCdxml = (name) => /\.cdxml$/i.test(String(name));
 
-module.exports = { cdxmlToCdx, isCdxml, parseXml };
+export { cdxmlToCdx, isCdxml, parseXml };

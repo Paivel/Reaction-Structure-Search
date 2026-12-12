@@ -2,13 +2,13 @@
 // Obsidian side of the PubChem export: commands, one dialog (inputs + draft table), settings.
 // The plugin writes files only; the user uploads them in PubChem Submissions.
 
-const { Modal, Notice, Setting } = require('obsidian');
-const fs = require('fs');
-const path = require('path');
-const { selectNotes } = require('../../shared/obsidian/dataview-select.js');
-const { newRunFolder } = require('../run-folder.js');
-const { collectProducts, makeRecords, checkInputs, ID_SCHEMES } = require('./records.js');
-const W = require('./writers.js');
+import { Modal, Notice, Setting } from 'obsidian';
+import fs from 'fs';
+import path from 'path';
+import { selectNotes } from '../../shared/obsidian/dataview-select.js';
+import { newRunFolder } from '../run-folder.js';
+import { collectProducts, makeRecords, checkInputs, ID_SCHEMES } from './records.js';
+import * as W from './writers.js';
 
 const PUBCHEM_DEFAULTS = { prefix: '', idScheme: 'article', outputFolder: 'Export/PubChem', lastExportPrefix: '', lastExportScheme: '', perNote: {} };
 const today = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
@@ -249,4 +249,4 @@ function addPubchemSettings(tab) {
     .addText((t) => t.setPlaceholder('Export/PubChem').setValue(s.outputFolder || '').onChange(async (v) => { s.outputFolder = v.trim(); await plugin.saveSettings(); }));
 }
 
-module.exports = { registerPubchemExport, addPubchemSettings, PubchemExportModal, PUBCHEM_DEFAULTS };
+export { registerPubchemExport, addPubchemSettings, PubchemExportModal, PUBCHEM_DEFAULTS };

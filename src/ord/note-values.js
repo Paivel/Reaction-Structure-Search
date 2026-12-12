@@ -85,4 +85,4 @@ function parseDate(text) {
   return null;
 }
 
-module.exports = { parseTemperature, parseTime, parseAtmosphere, parseState, parseYield, parseDate };
+export { parseTemperature, parseTime, parseAtmosphere, parseState, parseYield, parseDate };

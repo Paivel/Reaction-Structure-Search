@@ -117,4 +117,4 @@ function fontTable(b) {
 
 function* walk(obj) { yield obj; for (const c of obj.children) yield* walk(c); }
 
-module.exports = { CdxParseError, parse, walk, tagName, point, point3, rect, int, uint, coord, float64, cdxString, colorTable, fontTable };
+export { CdxParseError, parse, walk, tagName, point, point3, rect, int, uint, coord, float64, cdxString, colorTable, fontTable };

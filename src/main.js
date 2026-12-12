@@ -1,14 +1,15 @@
 "use strict";
 
-const { Plugin, Modal, ItemView, PluginSettingTab, Setting, Notice, TFolder } = require("obsidian");
-const fs = require("fs");
-const path = require("path");
-const { loadRDKit } = require('./vendor/rdkit.cjs');
-const core = require('./core.js');
+import { Plugin, Modal, ItemView, PluginSettingTab, Setting, Notice, TFolder } from "obsidian";
+import fs from "fs";
+import path from "path";
+import rdkit from './vendor/rdkit.cjs';
+const { loadRDKit } = rdkit;
+import * as core from './core.js';
 const { RDKitChemistry, ensureIndex, searchReactions, searchStructure } = core;
-const { registerOrdExport, addOrdSettings } = require('./ord/ui.js');
-const { registerPubchemExport, addPubchemSettings } = require('./pubchem/ui.js');
-const { normalizeTag, addTag } = require('./tagging.js');
+import { registerOrdExport, addOrdSettings } from './ord/ui.js';
+import { registerPubchemExport, addPubchemSettings } from './pubchem/ui.js';
+import { normalizeTag, addTag } from './tagging.js';
 
 const RESULTS_VIEW_TYPE = "reaction-search-results";
 const RESULTS_PAGE_SIZE = 50;
@@ -424,5 +425,5 @@ class SearchModal extends Modal {
   }
 }
 
-module.exports = ReactionSearchPlugin;
-module.exports.SearchResultsView = SearchResultsView; // for tests; Obsidian ignores it
+export default ReactionSearchPlugin;
+export { SearchResultsView }; // for tests; Obsidian ignores it

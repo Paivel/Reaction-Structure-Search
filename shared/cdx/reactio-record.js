@@ -5,7 +5,7 @@
 // for each compound: kind = reactant | catalyst | solvent, role = 'p' for products.
 // Files without the record (ChemDraw, older files) give null, and callers keep their own rules.
 
-const X = require('./cdx-reader.js');
+import * as X from './cdx-reader.js';
 
 const RD_COMMENT = /<!--rd:([A-Za-z0-9+/=\s]+)-->/;
 
@@ -110,4 +110,4 @@ function textCompounds(rd) {
   return out;
 }
 
-module.exports = { readRd, readRdCdx, readRdFile, entriesOf, rolesOf, kindOf, memoSets, textCompounds };
+export { readRd, readRdCdx, readRdFile, entriesOf, rolesOf, kindOf, memoSets, textCompounds };

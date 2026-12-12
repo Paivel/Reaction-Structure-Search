@@ -51,4 +51,4 @@ function toPbtxt(dataset) {
   return `# proto-file: ord-schema/proto/dataset.proto\n# proto-message: ord.Dataset\n${textFields(dataset, 0).join('\n')}\n`;
 }
 
-module.exports = { toJson, toPbtxt };
+export { toJson, toPbtxt };

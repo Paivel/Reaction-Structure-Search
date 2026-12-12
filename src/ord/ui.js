@@ -1,14 +1,14 @@
 'use strict';
 // Obsidian side of the ORD export: commands, export dialog, report window, settings section.
 
-const { Modal, Notice, Setting } = require('obsidian');
-const fs = require('fs');
-const path = require('path');
-const { selectNotes } = require('../../shared/obsidian/dataview-select.js');
-const { collectRecords, makeDataset, writeDataset } = require('./export.js');
-const { DEFAULT_FIELDS } = require('./record.js');
+import { Modal, Notice, Setting } from 'obsidian';
+import fs from 'fs';
+import path from 'path';
+import { selectNotes } from '../../shared/obsidian/dataview-select.js';
+import { collectRecords, makeDataset, writeDataset } from './export.js';
+import { DEFAULT_FIELDS } from './record.js';
 
-const { newRunFolder } = require('../run-folder.js');
+import { newRunFolder } from '../run-folder.js';
 const ORD_DEFAULTS = { outputFolder: 'Export/ORD', pbtxt: false, defaultRole: 'REAGENT', includeProcedure: false, includeNotebookCodes: false, fieldNames: {} };
 // Name, e-mail, ORCID … are kept on this computer (browser storage of Obsidian), not in the
 // plugin's data.json: the vault and its settings are meant to be shared or published.
@@ -224,4 +224,4 @@ function addOrdSettings(tab) {
   }
 }
 
-module.exports = { registerOrdExport, addOrdSettings, ORD_DEFAULTS, OrdReportModal, OrdExportModal };
+export { registerOrdExport, addOrdSettings, ORD_DEFAULTS, OrdReportModal, OrdExportModal };

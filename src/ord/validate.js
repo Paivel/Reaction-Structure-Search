@@ -83,4 +83,4 @@ function checkDataset(d) {
   return errors;
 }
 
-module.exports = { checkReaction, checkDataset };
+export { checkReaction, checkDataset };

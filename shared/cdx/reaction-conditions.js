@@ -5,7 +5,7 @@
 //    typed this way in ChemDraw works too), 2. otherwise the conditions record of a Reactio Draw document (cond).
 // Several such captions (multi-step schemes) give nothing: which step would the note mean?
 
-const X = require('./cdx-reader.js');
+import * as X from './cdx-reader.js';
 
 const CONDITION_ROWS = ['Temperature', 'Time', 'Atmosphere', 'Other'];
 // Symbol font letters -> Greek (ChemDraw writes hν as "h" + "n" in Symbol)
@@ -88,4 +88,4 @@ function fileConditions(doc, rd) {
   return values ? { values, source: 'record' } : null;
 }
 
-module.exports = { CONDITION_ROWS, plainText, conditionsOf, conditionsFromRd, fromLabels, fileConditions };
+export { CONDITION_ROWS, plainText, conditionsOf, conditionsFromRd, fromLabels, fileConditions };

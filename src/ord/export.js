@@ -1,15 +1,15 @@
 'use strict';
 // ORD export without Obsidian specifics: notes + ChemDraw files in, records and files out.
 
-const path = require('path');
-const X = require('../../shared/cdx/cdx-reader.js');
-const { cdxmlToCdx } = require('../../shared/cdx/cdxml-to-cdx.js');
-const { noteMatchesFile, isChemDrawName, chemDrawStem } = require('../../shared/cdx/note-match.js');
-const { buildReaction } = require('./record.js');
-const { readRdFile } = require('../../shared/cdx/reactio-record.js');
-const { checkReaction, checkDataset } = require('./validate.js');
-const { SOLVENTS } = require('./roles.js');
-const { toJson, toPbtxt } = require('./writers.js');
+import path from 'path';
+import * as X from '../../shared/cdx/cdx-reader.js';
+import { cdxmlToCdx } from '../../shared/cdx/cdxml-to-cdx.js';
+import { noteMatchesFile, isChemDrawName, chemDrawStem } from '../../shared/cdx/note-match.js';
+import { buildReaction } from './record.js';
+import { readRdFile } from '../../shared/cdx/reactio-record.js';
+import { checkReaction, checkDataset } from './validate.js';
+import { SOLVENTS } from './roles.js';
+import { toJson, toPbtxt } from './writers.js';
 
 const WIKILINK = /!?\[\[([^\]|#]+?\.cdx(?:ml)?)(?:[#|][^\]]*)?\]\]/gi;
 const STEREO_NOTE = 'Stereochemistry is taken from the wedge bonds and double-bond geometry of the reaction drawings; the details of each SMILES identifier say how it is meant: absolute configuration as drawn, a racemic mixture (rac-, ±), or relative configuration with the absolute configuration unknown (rel-). Unspecified stereocentres are left undefined.';
@@ -107,4 +107,4 @@ function writeDataset(dataset, { dir, baseName, pbtxt, writeFile, exists, mkdir,
   return written;
 }
 
-module.exports = { collectRecords, makeDataset, writeDataset, chemDrawFileForNote, isChemDrawName, STEREO_NOTE };
+export { collectRecords, makeDataset, writeDataset, chemDrawFileForNote, isChemDrawName, STEREO_NOTE };

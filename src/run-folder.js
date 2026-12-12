@@ -1,7 +1,7 @@
 'use strict';
 // Every export goes to its own numbered subfolder of the output folder: Export/PubChem/1, 2, 3 …
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
 /** Creates and returns <dir>/<n>, n = highest numbered subfolder + 1 (existing folders are never reused) */
 function newRunFolder(dir) {
@@ -14,4 +14,4 @@ function newRunFolder(dir) {
   }
 }
 
-module.exports = { newRunFolder };
+export { newRunFolder };

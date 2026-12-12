@@ -2,14 +2,14 @@
 // PubChem export (PUBCHEM_EXPORT_REQUIREMENTS.md): the products of the selected reaction notes as substance
 // records — structure with the drawn coordinates and wedges, name, DOI, compound number. No Obsidian here.
 
-const path = require('path');
-const X = require('../../shared/cdx/cdx-reader.js');
-const { cdxmlToCdx } = require('../../shared/cdx/cdxml-to-cdx.js');
-const { reactionSteps, stepComponents } = require('../../shared/cdx/reaction-step.js');
-const { fieldValue, readInlineFields, plainValue, cleanTail } = require('../../shared/obsidian/inline-fields.js');
-const { chemDrawFileForNote } = require('../ord/export.js');
-const { graphOf, stereoKind, DEFAULT_FIELDS } = require('../ord/record.js');
-const { toAscii, isAscii } = require('./ascii.js');
+import path from 'path';
+import * as X from '../../shared/cdx/cdx-reader.js';
+import { cdxmlToCdx } from '../../shared/cdx/cdxml-to-cdx.js';
+import { reactionSteps, stepComponents } from '../../shared/cdx/reaction-step.js';
+import { fieldValue, readInlineFields, plainValue, cleanTail } from '../../shared/obsidian/inline-fields.js';
+import { chemDrawFileForNote } from '../ord/export.js';
+import { graphOf, stereoKind, DEFAULT_FIELDS } from '../ord/record.js';
+import { toAscii, isAscii } from './ascii.js';
 
 const DOI_RE = /^10\.\d{4,9}\/\S+$/;
 
@@ -231,4 +231,4 @@ function makeRecords(products, inputs) {
   return records;
 }
 
-module.exports = { collectProducts, makeRecords, registryId, ID_SCHEMES, checkInputs, normaliseDoi, stereoMark, withStereoGroup, DOI_RE };
+export { collectProducts, makeRecords, registryId, ID_SCHEMES, checkInputs, normaliseDoi, stereoMark, withStereoGroup, DOI_RE };

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.16 — 2026-12-12
+For the Obsidian community directory, whose review warns about every `require()`. Search, the index, the ORD and PubChem exports are unchanged (the same results and files as with 1.9.15 for the example vault, in Obsidian 1.15.1).
+- The sources (`src/` and `shared/cdx/`) are written as ES modules: `import` / `export` instead of `require()` / `module.exports`. `tools/bundle.mjs` turns them back into the same CommonJS modules in one `main.js`, so `main.js` stays one readable file built without npm. The bundled RDKit.js (`src/vendor/`) is unchanged.
+
 ## 1.9.15 — 2026-12-12
 The remaining notes of the Obsidian community directory's review; search and exports are unchanged.
 - The results view's padding is set by a more specific selector instead of `!important`.

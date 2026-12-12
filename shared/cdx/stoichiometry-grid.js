@@ -8,7 +8,7 @@
 // 0x1208: the low 16 bits (signed) of the id of the structure it belongs to.
 // Raw values are in g, mol, mL, mol/L, g/mL; percentages as fractions (0.82 = 82 %).
 
-const X = require('./cdx-reader.js');
+import * as X from './cdx-reader.js';
 
 const OBJ = { Fragment: 0x8003, Group: 0x8002, Text: 0x8006, ObjectTag: 0x8011, Grid: 0x8022, GridColumn: 0x8023, GridCell: 0x8024 };
 const P = {
@@ -175,4 +175,4 @@ function readStoichiometry(doc) {
   return out;
 }
 
-module.exports = { OBJ, P, PROPERTY_TYPES, RAW_UNITS, cellText, gridLayout, readStoichiometry, parseQuantity, isVisible };
+export { OBJ, P, PROPERTY_TYPES, RAW_UNITS, cellText, gridLayout, readStoichiometry, parseQuantity, isVisible };

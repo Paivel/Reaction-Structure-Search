@@ -40,4 +40,4 @@ function newestOfDuplicates(files, folderOf = (p) => String(p).replace(/[\\/][^\
   return { files: kept, duplicates };
 }
 
-module.exports = { CHEMDRAW_EXTENSIONS, isChemDrawName, chemDrawStem, noteMatchesFile, reactionPrefix, newestOfDuplicates };
+export { CHEMDRAW_EXTENSIONS, isChemDrawName, chemDrawStem, noteMatchesFile, reactionPrefix, newestOfDuplicates };

@@ -5,8 +5,8 @@
 // - parseAgentText(text): reagents written as text above/below the arrow ("THF (2 mL), K2CO3 (2 equiv)"),
 //   with the SMILES of known names and the amount written next to them.
 
-const DATA = require('./bchemlookup-data.js');
-const { parseLabel, SUPPLEMENT_GROUPS, CARBON_ONLY, moleculeGroup } = require('./label-grammar.js');
+import DATA from './bchemlookup-data.js';
+import { parseLabel, SUPPLEMENT_GROUPS, CARBON_ONLY, moleculeGroup } from './label-grammar.js';
 
 const fold = (s) => String(s || '').normalize('NFKC').replace(/[‐-―−]/g, '-').replace(/\s+/g, '').trim();
 const SUBST = new Map(Object.entries(DATA.substituents).map(([k, v]) => [fold(k), v]));
@@ -278,4 +278,5 @@ function resolveLabel(label, outer) {
   return null;
 }
 
-module.exports = { substituent, reagent, reagentStructure, parseAgentText, resolveLabel, isCaption, hasAdductDot, standaloneLabel, LOOKUP_SOURCE: { name: DATA.source, commit: DATA.commit, license: DATA.license } };
+const LOOKUP_SOURCE = { name: DATA.source, commit: DATA.commit, license: DATA.license };
+export { substituent, reagent, reagentStructure, parseAgentText, resolveLabel, isCaption, hasAdductDot, standaloneLabel, LOOKUP_SOURCE };

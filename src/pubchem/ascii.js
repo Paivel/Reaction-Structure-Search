@@ -37,4 +37,4 @@ function toAscii(input) {
 
 const isAscii = (s) => /^[\x20-\x7e]*$/.test(String(s));
 
-module.exports = { toAscii, isAscii };
+export { toAscii, isAscii };

@@ -2,15 +2,15 @@
 // One reaction note + its ChemDraw file -> one ORD Reaction (protobuf JSON mapping).
 // See ORD_EXPORT_REQUIREMENTS.md: §3 data sources, §3.3 roles, §4 note fields, §4.1 failed reactions.
 
-const X = require('../../shared/cdx/cdx-reader.js');
-const { reactionSteps, stepComponents } = require('../../shared/cdx/reaction-step.js');
-const { readStoichiometry } = require('../../shared/cdx/stoichiometry-grid.js');
-const { parseAgentText } = require('../../shared/cdx/abbreviations.js');
-const { fieldValue, readInlineFields, plainValue, sectionText, cleanTail } = require('../../shared/obsidian/inline-fields.js');
-const { parseTemperature, parseTime, parseAtmosphere, parseState, parseYield, parseDate } = require('./note-values.js');
-const { SOLVENTS, LEAVING_ATOMS, MIN_SKELETON_ATOMS, parseRoleOverrides, assignRoles } = require('./roles.js');
-const { entriesOf, kindOf, memoSets, textCompounds } = require('../../shared/cdx/reactio-record.js');
-const { fileConditions } = require('../../shared/cdx/reaction-conditions.js');
+import * as X from '../../shared/cdx/cdx-reader.js';
+import { reactionSteps, stepComponents } from '../../shared/cdx/reaction-step.js';
+import { readStoichiometry } from '../../shared/cdx/stoichiometry-grid.js';
+import { parseAgentText } from '../../shared/cdx/abbreviations.js';
+import { fieldValue, readInlineFields, plainValue, sectionText, cleanTail } from '../../shared/obsidian/inline-fields.js';
+import { parseTemperature, parseTime, parseAtmosphere, parseState, parseYield, parseDate } from './note-values.js';
+import { SOLVENTS, LEAVING_ATOMS, MIN_SKELETON_ATOMS, parseRoleOverrides, assignRoles } from './roles.js';
+import { entriesOf, kindOf, memoSets, textCompounds } from '../../shared/cdx/reactio-record.js';
+import { fileConditions } from '../../shared/cdx/reaction-conditions.js';
 const sameFormula = (a, b) => Boolean(a) && Boolean(b) && String(a).replace(/\s+/g, '') === String(b).replace(/\s+/g, '');
 // table entries of all steps (copies: marked when used)
 const memoSetsOf = (rd) => memoSets(rd).flat().map((e) => Object.assign({}, e));
@@ -651,4 +651,4 @@ function buildReaction(args) {
   return { reaction: JSON.parse(JSON.stringify(reaction)), errors, warnings, roles, notes };
 }
 
-module.exports = { duplicateFieldErrors, buildReaction, quantityOf, genericLabels, structureLabel, graphOf, racemic, stereoKind, STEREO_DETAILS, DEFAULT_FIELDS };
+export { duplicateFieldErrors, buildReaction, quantityOf, genericLabels, structureLabel, graphOf, racemic, stereoKind, STEREO_DETAILS, DEFAULT_FIELDS };

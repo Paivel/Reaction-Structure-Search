@@ -89,4 +89,4 @@ function freeBase(dir, base, exts, exists, join) {
   return `${safe}_${i}`;
 }
 
-module.exports = { TAGS, tagValues, toSdf, toCsv, toTsv, report, freeBase, NEXT_STEPS, sdRecord };
+export { TAGS, tagValues, toSdf, toCsv, toTsv, report, freeBase, NEXT_STEPS, sdRecord };

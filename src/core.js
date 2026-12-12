@@ -418,7 +418,7 @@ function listFilesRecursive(root, extension) {
     let entries;
     try {
       entries = fs.readdirSync(current, { withFileTypes: true });
-    } catch (_) {
+    } catch {
       continue;
     }
     for (const entry of entries) {
@@ -486,7 +486,7 @@ function resolveNoteLinks(notesDir, vaultBase = notesDir) {
     let text;
     try {
       text = fs.readFileSync(note, "utf8");
-    } catch (_) {
+    } catch {
       continue;
     }
     WIKILINK_CDX.lastIndex = 0;
@@ -520,7 +520,7 @@ function indexOneCdx(filePath, cdxDir, notePath) {
     // reagents and ions that Reactio Draw keeps as text ("MeMgBr", the "PF6-" of a salt): its record lists them with
     // their compound; a structure attached to the text (smi) or a known name gives the SMILES
     let rdTexts = [];
-    try { rdTexts = textCompounds(readRdFile(filePath, raw)); } catch (_) { /* no record */ }
+    try { rdTexts = textCompounds(readRdFile(filePath, raw)); } catch { /* no record */ }
     const objects = walk(root, []);
     const fragments = new Map(objects.filter((item) => item.tag === OBJ_FRAGMENT).map((item) => [item.objectId, item]));
     const texts = new Map(objects.filter((item) => item.tag === OBJ_TEXT).map((item) => [item.objectId, item]));
@@ -576,7 +576,7 @@ function loadIndex(indexPath) {
   try {
     const parsed = JSON.parse(fs.readFileSync(indexPath, "utf8"));
     return parsed && parsed.formatVersion === INDEX_FORMAT_VERSION ? parsed : null;
-  } catch (_) {
+  } catch {
     return null;
   }
 }
@@ -638,7 +638,7 @@ async function buildIndex({ notesDir, cdxDir, vaultBase, indexPath, chemistry, o
               molecule = moleculeForMatching(chemistry, component);
               const fp = patternFingerprint(chemistry, molecule, component.canonicalSmiles || component.smiles);
               if (fp) component.patternFp = Buffer.from(fp).toString("base64");
-            } catch (_) {
+            } catch {
               // no fingerprint: the component is always matched in full
             } finally {
               safeDelete(molecule);
@@ -690,7 +690,7 @@ function fileStamp(filePath) {
   try {
     const stat = fs.statSync(filePath, { bigint: true });
     return `${stat.mtimeNs}:${stat.size}`;
-  } catch (_) {
+  } catch {
     return null;
   }
 }
@@ -892,7 +892,7 @@ class RDKitChemistry {
     let molecule = null;
     try {
       molecule = this.rdkit.get_mol(graphToMolBlock(fullGraph), JSON.stringify({ sanitize: true, removeHs: true, strictParsing: false }));
-    } catch (_) {
+    } catch {
       molecule = null;
     }
     if (!molecule || (molecule.is_valid && !molecule.is_valid())) {
@@ -904,7 +904,7 @@ class RDKitChemistry {
         const aromaticFallback = graphToMolBlock(aromatizeAlternatingRings(graph));
         molecule = this.rdkit.get_mol(aromaticFallback, JSON.stringify({ sanitize: false, removeHs: false, strictParsing: false }));
         if (molecule) molecule.__unsanitized = true; // no ring perception: no fingerprint screen for it
-      } catch (_) {
+      } catch {
         molecule = null;
       }
     }
@@ -963,7 +963,7 @@ class RDKitChemistry {
       molecule = this.rdkit.get_mol(graphToMolBlock(graph), JSON.stringify({ sanitize: true, removeHs: true, strictParsing: false }));
       if (!molecule || (molecule.is_valid && !molecule.is_valid())) return null;
       return options.isomeric ? this.isomeric(molecule) : this.canonical(molecule);
-    } catch (_) {
+    } catch {
       return null;
     } finally {
       safeDelete(molecule);
@@ -987,7 +987,7 @@ class RDKitChemistry {
         charge += a.chg === undefined ? def.chg : a.chg;
       }
       return { counts, charge };
-    } catch (_) {
+    } catch {
       return null;
     } finally {
       safeDelete(molecule);
@@ -1000,7 +1000,7 @@ class RDKitChemistry {
     try {
       molecule = this.rdkit.get_mol(smiles);
       return (JSON.parse(molecule.get_json()).molecules[0].atoms || []).map((atom) => (atom.z === undefined ? 6 : atom.z));
-    } catch (_) {
+    } catch {
       return [];
     } finally {
       safeDelete(molecule);
@@ -1018,7 +1018,7 @@ class RDKitChemistry {
     try {
       molecule = this.moleculeFromSmiles(smiles);
       return this.isomeric(molecule);
-    } catch (_) {
+    } catch {
       return null;
     } finally {
       safeDelete(molecule);
@@ -1030,7 +1030,7 @@ class RDKitChemistry {
     try {
       molecule = this.moleculeFromSmiles(smiles);
       return this.canonical(molecule);
-    } catch (_) {
+    } catch {
       return null;
     } finally {
       safeDelete(molecule);
@@ -1057,7 +1057,7 @@ class RDKitChemistry {
         }
       }
       return false;
-    } catch (_) {
+    } catch {
       return false;
     } finally {
       safeDelete(query);
@@ -1072,7 +1072,7 @@ class RDKitChemistry {
     try {
       const description = JSON.parse(molecule.get_descriptors());
       if (Number.isFinite(description.NumHeavyAtoms)) return Number(description.NumHeavyAtoms);
-    } catch (_) {
+    } catch {
       // Atom count still gives a stable ordering when descriptors are unavailable.
     }
     return this.atomCount(molecule);
@@ -1091,7 +1091,7 @@ class RDKitChemistry {
   svg(molecule, atoms = []) {
     try {
       if (typeof molecule.set_new_coords === "function") molecule.set_new_coords(true);
-    } catch (_) {
+    } catch {
       // Existing coordinates are sufficient if coordinate generation fails.
     }
     const details = { width: 360, height: 210, atoms: atoms.map(Number), bonds: [], clearBackground: true };
@@ -1205,7 +1205,7 @@ function patternFingerprint(chemistry, molecule, smiles) {
   try {
     if (typeof molecule.get_pattern_fp_as_uint8array !== "function") return null;
     return molecule.get_pattern_fp_as_uint8array();
-  } catch (_) {
+  } catch {
     return null;
   }
 }
@@ -1216,7 +1216,7 @@ function moleculeForMatching(chemistry, component) {
   if (smiles) {
     try {
       return chemistry.moleculeFromSmiles(smiles);
-    } catch (_) {
+    } catch {
       // the unsanitized fallback of the graph (e.g. N-bound PF6) cannot be read back from its SMILES
     }
   }
@@ -1241,7 +1241,7 @@ function lazySvg(target, draw) {
         done = true;
         try {
           value = draw();
-        } catch (_) {
+        } catch {
           value = "";
         }
       }
@@ -1262,7 +1262,7 @@ function drawComponent(chemistry, component, querySmiles, mode) {
       try {
         queryMolecule = chemistry.moleculeFromSmiles(querySmiles);
         atoms = chemistry.substructureMatch(target, queryMolecule);
-      } catch (_) {
+      } catch {
         atoms = [];
       }
     }
@@ -1324,7 +1324,7 @@ function componentKey(chemistry, component, stereo, cache) {
   try {
     molecule = moleculeForMatching(chemistry, component);
     key = stereo ? chemistry.isomeric(molecule) : chemistry.canonical(molecule);
-  } catch (_) {
+  } catch {
     key = null;
   } finally {
     safeDelete(molecule);
@@ -1357,7 +1357,7 @@ async function searchStructure(index, chemistry, query, role = "any", mode = "su
             try {
               target = moleculeForMatching(chemistry, component);
               matched = chemistry.substructureMatch(target, whole.molecule).length > 0;
-            } catch (_) {
+            } catch {
               // A malformed reagent must not prevent searching the rest of the index.
             } finally {
               safeDelete(target);
@@ -1430,7 +1430,7 @@ function assignQueries(chemistry, queries, components, mode, stereo, keyCache, v
   const moleculeOf = (index) => {
     if (!molecules.has(index)) {
       let molecule = null;
-      try { molecule = moleculeForMatching(chemistry, components[index]); } catch (_) { molecule = null; }
+      try { molecule = moleculeForMatching(chemistry, components[index]); } catch { molecule = null; }
       molecules.set(index, molecule);
     }
     return molecules.get(index);

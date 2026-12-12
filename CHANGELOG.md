@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.15 — 2026-12-12
+The remaining notes of the Obsidian community directory's review; search and exports are unchanged.
+- The results view's padding is set by a more specific selector instead of `!important`.
+- Errors that are deliberately ignored are caught without an unused variable (`catch {}`).
+
 ## 1.9.14 — 2026-12-12
 Prepared for the Obsidian community directory (its warnings); search and exports are unchanged.
 - The index cache and the search's pauses use the window's timers in Obsidian (pop-out windows) and Node's in the validation scripts.
